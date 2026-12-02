@@ -37,7 +37,7 @@ export const redirects: Redirect[] = [
     },
     {
         id: "net-demo-video",
-        link: "https://youtu.be/kZ7jRes7904",
+        link: "https://www.youtube.com/watch?v=1PWm5ChG-XM",
         loadingMessage: "Redirecting to YouTube...",
         // Uses default 500ms delay
     },
@@ -49,7 +49,7 @@ export const redirects: Redirect[] = [
     },
     {
         id: "net-ui",
-        link: "https://github.com/Jds-23/net-hook",
+        link: "https://net-hook-demo.joydeepsingha68.workers.dev/",
         loadingMessage: "Taking you to UI...",
         // Uses default 500ms delay
     },
