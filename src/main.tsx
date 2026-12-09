@@ -5,6 +5,10 @@ import { RouterProvider, createRouter } from '@tanstack/react-router'
 import { NuqsAdapter } from 'nuqs/adapters/react'
 // Import the generated route tree
 import { routeTree } from './routeTree.gen'
+import { remix } from './lib/remix/store'
+
+// Apply the visitor's saved remix CSS before the first paint.
+remix.boot()
 
 // Create a new router instance
 const router = createRouter({ routeTree })

@@ -3,6 +3,8 @@ import { experiments } from '../../constant/experiment'
 import { books } from '../../constant/books'
 import { redirects } from '../../constant/redirects'
 import { slugify } from '../utils/slug'
+import { remixPanel } from '../remix/panel'
+import { remix } from '../remix/store'
 
 export type CommandGroup = 'Pages' | 'Experiments' | 'Books' | 'Links' | 'Actions'
 
@@ -86,6 +88,8 @@ const actions: CommandItem[] = [
     { id: 'action:shortcuts', group: 'Actions', label: 'Show keyboard shortcuts', shortcut: ['?'], keepOpen: true, run: ({ showShortcuts }) => showShortcuts() },
     { id: 'action:copy-url', group: 'Actions', label: 'Copy current URL', run: () => void navigator.clipboard?.writeText(window.location.href) },
     { id: 'action:top', group: 'Actions', label: 'Scroll to top', run: () => window.scrollTo({ top: 0, behavior: 'smooth' }) },
+    { id: 'action:remix', group: 'Actions', label: 'Remix this site', keywords: ['customize', 'theme', 'agent', 'style'], run: () => remixPanel.set(true) },
+    { id: 'action:remix-reset', group: 'Actions', label: 'Reset my remix', keywords: ['customize', 'theme', 'undo'], run: () => remix.reset() },
     ...experimentLinkActions,
 ]
 

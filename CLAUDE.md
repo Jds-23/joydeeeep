@@ -9,6 +9,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Lint**: `npm run lint` - Run ESLint checks
 - **Lint fix**: `npm run lint:fix` - Run ESLint with auto-fix
 - **Preview**: `npm run preview` - Preview production build locally
+- **Worker dev**: `pnpm dev:worker` - Build, then serve site + `/api` model proxy via `wrangler dev` (needs `ANTHROPIC_API_KEY` in `.dev.vars`). `vite` dev proxies `/api` to `localhost:8788` (port pinned in `wrangler.jsonc`)
+- **Deploy**: `pnpm cf:deploy` - Build and `wrangler deploy` (set secret with `wrangler secret put ANTHROPIC_API_KEY`)
+
+## Visitor Remix
+
+- Visitors restyle the site with an in-browser nanocode agent (`src/lib/remix/`, `src/components/remix/`)
+- Agent tools: `read_page`, `set_css`, `set_slot`, `reset`. CSS + slot HTML are sanitized in `store.ts` and saved to localStorage `remix:v1`
+- Slots: `<RemixSlot name="..."/>`; names listed in `SLOTS` in `store.ts`. Stable selectors via `data-section` attrs
+- `?noremix` disables a visitor's remix. Model locked to `MODEL` in both `agent.ts` and `worker/index.ts`
 
 ## Architecture Overview
 

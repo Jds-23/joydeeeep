@@ -18,4 +18,10 @@ export default defineConfig({
       include: ['events'],
     }),
   ],
+  // sqlite-wasm finds its own .wasm file; prebundling would move it away
+  optimizeDeps: { exclude: ['@sqlite.org/sqlite-wasm'] },
+  server: {
+    // `wrangler dev` serves the model proxy; run it alongside `vite`
+    proxy: { '/api': 'http://localhost:8788' },
+  },
 })

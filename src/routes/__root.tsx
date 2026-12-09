@@ -10,6 +10,8 @@ import { CommandPalette } from '../components/command/CommandPalette'
 import { KeyHint } from '../components/command/KeyHint'
 import { useGlobalHotkeys } from '../lib/hooks/useGlobalHotkeys'
 import { usePalette } from '../lib/hooks/usePalette'
+import { RemixSlot } from '../components/remix/RemixSlot'
+import { RemixLauncher } from '../components/remix/RemixLauncher'
 
 const queryClient = new QueryClient()
 
@@ -39,7 +41,7 @@ export const Route = createRootRoute({
     <QueryClientProvider client={queryClient}>
       <ZeroDevProvider>
         <PaletteProvider>
-          <div className="p-2 flex items-center gap-2">
+          <nav id="site-nav" data-section="nav" className="p-2 flex items-center gap-2">
             <Link to="/" className="[&.active]:font-bold">
               Home
             </Link>{' '}
@@ -50,9 +52,16 @@ export const Route = createRootRoute({
               Bookshelf
             </Link>
             <CommandCenterButton />
-          </div>
+          </nav>
           <hr />
-          <Outlet />
+          <RemixSlot name="header" />
+          <main id="site-main" data-section="main">
+            <Outlet />
+          </main>
+          <footer id="site-footer" data-section="footer">
+            <RemixSlot name="footer" />
+          </footer>
+          <RemixLauncher />
           <CommandCenter />
           <ReactQueryDevtools initialIsOpen={false} />
           <TanStackRouterDevtools />

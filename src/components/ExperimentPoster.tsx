@@ -24,7 +24,7 @@ export function ExperimentPoster({
                     className="sticky flex items-center justify-center px-4"
                     style={{ top: `${BASE_TOP_PX + index * PEEK_OFFSET_PX}px`, zIndex: index + 1 }}
                 >
-                    <div className="w-full max-w-4xl h-[68vh] md:h-[72vh] rounded-lg border-2 border-neutral-900 text-neutral-900 bg-white flex flex-col justify-between p-4 overflow-hidden">
+                    <div data-section="experiment-card" className="w-full max-w-4xl h-[68vh] md:h-[72vh] rounded-lg border-2 border-neutral-900 text-neutral-900 bg-white flex flex-col justify-between p-4 overflow-hidden">
                         <Link
                             to="/experiments/$id"
                             params={{ id: experiment.id }}
