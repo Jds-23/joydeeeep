@@ -5,6 +5,7 @@ import { redirects } from '../../constant/redirects'
 import { slugify } from '../utils/slug'
 import { remixPanel } from '../remix/panel'
 import { remix } from '../remix/store'
+import { signIn } from '../auth/session'
 
 export type CommandGroup = 'Pages' | 'Experiments' | 'Books' | 'Links' | 'Actions'
 
@@ -89,6 +90,14 @@ const actions: CommandItem[] = [
     { id: 'action:copy-url', group: 'Actions', label: 'Copy current URL', run: () => void navigator.clipboard?.writeText(window.location.href) },
     { id: 'action:top', group: 'Actions', label: 'Scroll to top', run: () => window.scrollTo({ top: 0, behavior: 'smooth' }) },
     { id: 'action:remix', group: 'Actions', label: 'Remix this site', keywords: ['customize', 'theme', 'agent', 'style'], run: () => remixPanel.set(true) },
+    { id: 'action:sign-in', group: 'Actions', label: 'Sign in with X', keywords: ['twitter', 'login', 'account'], run: signIn },
+    {
+        id: 'action:sign-out',
+        group: 'Actions',
+        label: 'Sign out of X',
+        keywords: ['twitter', 'logout', 'account'],
+        run: () => void fetch('/auth/logout', { method: 'POST' }).then(() => location.reload()),
+    },
     { id: 'action:remix-reset', group: 'Actions', label: 'Reset my remix', keywords: ['customize', 'theme', 'undo'], run: () => remix.reset() },
     ...experimentLinkActions,
 ]

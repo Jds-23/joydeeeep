@@ -14,6 +14,8 @@ export type RemixEvent =
     | { type: 'tool_result'; request_id: string; tool: string; ok: boolean }
     | { type: 'done'; request_id: string; status: string }
     | { type: 'error'; request_id: string | null; message: string }
+    /** The proxy answered 401: the X session expired or was signed out. */
+    | { type: 'signed_out' }
 
 const instructions = `You remix Joydeep's personal website for the visitor talking to you. The changes show only in this visitor's browser and are saved there; nobody else sees them.
 
@@ -115,14 +117,19 @@ class RemixAgent {
                 },
                 {
                     // The Worker adds the API key, so the request goes out as is.
-                    dispatch: (request, signal) =>
-                        fetch(request.endpoint, {
+                    // The session cookie goes along; the Worker checks it.
+                    dispatch: async (request, signal) => {
+                        const response = await fetch(request.endpoint, {
                             body: request.body as Uint8Array<ArrayBuffer>,
+                            credentials: 'same-origin',
                             headers: request.headers,
                             method: 'POST',
                             redirect: 'error',
                             signal,
-                        }),
+                        })
+                        if (response.status === 401) this.emit({ type: 'signed_out' })
+                        return response
+                    },
                     tools: { call: (name, input) => callTool(name, input) },
                 },
             )

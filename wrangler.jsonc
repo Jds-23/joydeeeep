@@ -10,16 +10,20 @@
     "binding": "ASSETS",
     // Client-side routes such as /r/:id and /experiments/:id fall back to index.html
     "not_found_handling": "single-page-application",
-    // Only the model proxy runs the Worker; every other path is a static asset
-    "run_worker_first": ["/api/*"]
+    // Model proxy, sign-in and shared remix pages run the Worker; every other path is a static asset
+    "run_worker_first": ["/api/*", "/auth/*", "/s/*"]
   },
+  // Shared remixes and their screenshot cards (namespace "joydeeeep-remixes")
+  "kv_namespaces": [{ "binding": "REMIXES", "id": "fb7c39320d264ce189aebca42938d98d" }],
+  // Cloudflare Browser Run renders the X preview cards (free: 10 browser-minutes a day)
+  "browser": { "binding": "BROWSER" },
   "ratelimits": [
     {
       "name": "RATE_LIMITER",
       "namespace_id": "4201",
-      // Per IP, per Cloudflare location. One agent turn makes a few model calls.
+      // Per X account, per Cloudflare location. One agent turn makes a few model calls.
       "simple": { "limit": 20, "period": 60 }
     }
   ]
-  // Secret: wrangler secret put ANTHROPIC_API_KEY (locally: .dev.vars)
+  // Secrets (locally: .dev.vars): ANTHROPIC_API_KEY, X_CLIENT_ID, X_CLIENT_SECRET, SESSION_SECRET
 }

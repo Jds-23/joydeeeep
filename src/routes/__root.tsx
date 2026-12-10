@@ -12,6 +12,9 @@ import { useGlobalHotkeys } from '../lib/hooks/useGlobalHotkeys'
 import { usePalette } from '../lib/hooks/usePalette'
 import { RemixSlot } from '../components/remix/RemixSlot'
 import { RemixLauncher } from '../components/remix/RemixLauncher'
+import { AccountButton } from '../components/auth/AccountButton'
+import { SharedBanner } from '../components/remix/SharedBanner'
+import { shotMode } from '../lib/remix/shot'
 
 const queryClient = new QueryClient()
 
@@ -52,8 +55,10 @@ export const Route = createRootRoute({
               Bookshelf
             </Link>
             <CommandCenterButton />
+            {!shotMode && <AccountButton />}
           </nav>
           <hr />
+          <SharedBanner />
           <RemixSlot name="header" />
           <main id="site-main" data-section="main">
             <Outlet />
@@ -61,10 +66,10 @@ export const Route = createRootRoute({
           <footer id="site-footer" data-section="footer">
             <RemixSlot name="footer" />
           </footer>
-          <RemixLauncher />
+          {!shotMode && <RemixLauncher />}
           <CommandCenter />
-          <ReactQueryDevtools initialIsOpen={false} />
-          <TanStackRouterDevtools />
+          {!shotMode && <ReactQueryDevtools initialIsOpen={false} />}
+          {!shotMode && <TanStackRouterDevtools />}
         </PaletteProvider>
       </ZeroDevProvider>
     </QueryClientProvider>

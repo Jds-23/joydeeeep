@@ -13,6 +13,7 @@ import { Route as TictactoeRouteImport } from './routes/tictactoe'
 import { Route as BookshelfRouteImport } from './routes/bookshelf'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ExperimentsIndexRouteImport } from './routes/experiments/index'
+import { Route as SIdRouteImport } from './routes/s/$id'
 import { Route as RIdRouteImport } from './routes/r/$id'
 import { Route as ExperimentsIdRouteImport } from './routes/experiments/$id'
 
@@ -36,6 +37,11 @@ const ExperimentsIndexRoute = ExperimentsIndexRouteImport.update({
   path: '/experiments/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SIdRoute = SIdRouteImport.update({
+  id: '/s/$id',
+  path: '/s/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RIdRoute = RIdRouteImport.update({
   id: '/r/$id',
   path: '/r/$id',
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/tictactoe': typeof TictactoeRoute
   '/experiments/$id': typeof ExperimentsIdRoute
   '/r/$id': typeof RIdRoute
+  '/s/$id': typeof SIdRoute
   '/experiments': typeof ExperimentsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/tictactoe': typeof TictactoeRoute
   '/experiments/$id': typeof ExperimentsIdRoute
   '/r/$id': typeof RIdRoute
+  '/s/$id': typeof SIdRoute
   '/experiments': typeof ExperimentsIndexRoute
 }
 export interface FileRoutesById {
@@ -70,6 +78,7 @@ export interface FileRoutesById {
   '/tictactoe': typeof TictactoeRoute
   '/experiments/$id': typeof ExperimentsIdRoute
   '/r/$id': typeof RIdRoute
+  '/s/$id': typeof SIdRoute
   '/experiments/': typeof ExperimentsIndexRoute
 }
 export interface FileRouteTypes {
@@ -80,6 +89,7 @@ export interface FileRouteTypes {
     | '/tictactoe'
     | '/experiments/$id'
     | '/r/$id'
+    | '/s/$id'
     | '/experiments'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -88,6 +98,7 @@ export interface FileRouteTypes {
     | '/tictactoe'
     | '/experiments/$id'
     | '/r/$id'
+    | '/s/$id'
     | '/experiments'
   id:
     | '__root__'
@@ -96,6 +107,7 @@ export interface FileRouteTypes {
     | '/tictactoe'
     | '/experiments/$id'
     | '/r/$id'
+    | '/s/$id'
     | '/experiments/'
   fileRoutesById: FileRoutesById
 }
@@ -105,6 +117,7 @@ export interface RootRouteChildren {
   TictactoeRoute: typeof TictactoeRoute
   ExperimentsIdRoute: typeof ExperimentsIdRoute
   RIdRoute: typeof RIdRoute
+  SIdRoute: typeof SIdRoute
   ExperimentsIndexRoute: typeof ExperimentsIndexRoute
 }
 
@@ -138,6 +151,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExperimentsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/s/$id': {
+      id: '/s/$id'
+      path: '/s/$id'
+      fullPath: '/s/$id'
+      preLoaderRoute: typeof SIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/r/$id': {
       id: '/r/$id'
       path: '/r/$id'
@@ -161,6 +181,7 @@ const rootRouteChildren: RootRouteChildren = {
   TictactoeRoute: TictactoeRoute,
   ExperimentsIdRoute: ExperimentsIdRoute,
   RIdRoute: RIdRoute,
+  SIdRoute: SIdRoute,
   ExperimentsIndexRoute: ExperimentsIndexRoute,
 }
 export const routeTree = rootRouteImport

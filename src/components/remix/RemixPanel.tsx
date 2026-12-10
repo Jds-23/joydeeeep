@@ -3,6 +3,9 @@ import { RotateCcw, Sparkles, X } from 'lucide-react'
 import { remixAgent, type RemixEvent } from '../../lib/remix/agent'
 import { remix } from '../../lib/remix/store'
 import { remixPanel } from '../../lib/remix/panel'
+import { useQueryClient } from '@tanstack/react-query'
+import { expireSession } from '../../lib/auth/session'
+import { useShareRemix } from './ShareRemix'
 
 interface Turn {
     id: string
@@ -20,10 +23,17 @@ export default function RemixPanel() {
     const [error, setError] = useState<string | null>(null)
     const log = useRef<HTMLDivElement>(null)
     const running = turns.some(turn => turn.status === 'running')
+    const queryClient = useQueryClient()
+    const share = useShareRemix()
 
     useEffect(() => {
         remixAgent.preload()
         return remixAgent.subscribe((event: RemixEvent) => {
+            if (event.type === 'signed_out') {
+                // The launcher swaps this panel for the sign-in prompt.
+                expireSession(queryClient)
+                return
+            }
             if (event.type === 'error') {
                 setError(event.message)
                 setTurns(all => all.map(turn => (turn.status === 'running' ? { ...turn, status: 'failed' } : turn)))
@@ -45,7 +55,7 @@ export default function RemixPanel() {
                 }),
             )
         })
-    }, [])
+    }, [queryClient])
 
     useEffect(() => {
         log.current?.scrollTo({ top: log.current.scrollHeight })
@@ -75,10 +85,11 @@ export default function RemixPanel() {
             <div className="flex items-center gap-2 border-b-2 border-neutral-900 px-3 py-2">
                 <Sparkles className="size-4" aria-hidden />
                 <span className="text-sm font-bold">Remix this site</span>
+                {share.button}
                 <button
                     type="button"
                     onClick={() => remix.reset()}
-                    className="ml-auto inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs hover:bg-neutral-100"
+                    className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs hover:bg-neutral-100"
                     title="Remove all your changes"
                 >
                     <RotateCcw className="size-3" aria-hidden /> Reset
@@ -87,11 +98,12 @@ export default function RemixPanel() {
                     <X className="size-4" aria-hidden />
                 </button>
             </div>
+            {share.strip}
 
             <div ref={log} className="flex-1 space-y-3 overflow-y-auto px-3 py-2 text-sm">
                 {turns.length === 0 && (
                     <div className="space-y-2">
-                        <p>Ask an agent to restyle or add to this page. Changes stay in your browser only.</p>
+                        <p>Ask an agent to restyle or add to this page. Changes stay in your browser until you share them.</p>
                         <div className="flex flex-wrap gap-1.5">
                             {suggestions.map(suggestion => (
                                 <button

@@ -22,6 +22,6 @@ export default defineConfig({
   optimizeDeps: { exclude: ['@sqlite.org/sqlite-wasm'] },
   server: {
     // `wrangler dev` serves the model proxy; run it alongside `vite`
-    proxy: { '/api': 'http://localhost:8788' },
+    proxy: { '/api': 'http://localhost:8788', '/auth': 'http://localhost:8788' },
   },
 })
