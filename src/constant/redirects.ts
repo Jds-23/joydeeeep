@@ -53,4 +53,11 @@ export const redirects: Redirect[] = [
         loadingMessage: "Taking you to UI...",
         // Uses default 500ms delay
     },
+    {
+        id: "colosseo",
+        link: "https://colosseo.joydeeeep.com/?utm_source=twitter&utm_medium=social&utm_campaign=launch",
+        loadingMessage: "Taking you to UI...",
+        delay: 250
+        // Uses default 500ms delay
+    },
 ];
